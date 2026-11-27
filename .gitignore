@@ -1,1 +1,18 @@
-Part0_ASN.pdf
+# Course material (not redistributable)
+.course/
+
+# Raw simulator output written to the working directory
+*.pcap
+*.tr
+/*.xml
+/*.csv
+
+# Build output
+build/
+cmake-cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
