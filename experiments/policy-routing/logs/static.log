@@ -1,6 +1,6 @@
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-Starting PartC: Policy mode = static
+Starting policy-routing study: mode = static
 At time +2s client sent 512 bytes to 192.168.3.2 port 8080
 At time +2.01181s server received 512 bytes from 192.168.1.1 port 49153
 At time +2.01181s server sent 512 bytes to 192.168.1.1 port 49153

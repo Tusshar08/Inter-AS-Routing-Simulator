@@ -1,4 +1,4 @@
-COL724 Part D - Failure and Recovery Study
+Failure and Recovery Study
 
 BEFORE FAILURE (0-6 s)
 Packets delivered : 20

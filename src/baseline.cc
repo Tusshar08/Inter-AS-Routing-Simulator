@@ -74,15 +74,10 @@ int main (int argc, char *argv[])
   FlowMonitorHelper flowmon;
   Ptr<FlowMonitor> monitor = flowmon.InstallAll ();
 
-  // Optional: if you add ns-3's NetAnim module (AnimationInterface) here to
-  // visualize packet flow across the topology, screenshots of it can
-  // strengthen your report and are worth bringing to the viva -- see the
-  // note in the assignment write-up. It's not required.
-
   Simulator::Stop (Seconds (14.0));
   Simulator::Run ();
 
-  monitor->SerializeToXmlFile ("interas-baseline-results.xml", true, true);
+  monitor->SerializeToXmlFile ("baseline-results.xml", true, true);
 
   Simulator::Destroy ();
   return 0;

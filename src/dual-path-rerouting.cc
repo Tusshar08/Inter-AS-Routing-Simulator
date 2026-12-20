@@ -113,7 +113,7 @@ int main(int argc, char *argv[])
 
   LogComponentEnable("InterASRoutingLite", LOG_LEVEL_INFO);
 
-  NS_LOG_INFO("Starting PartE: Dual-path rerouting study...");
+  NS_LOG_INFO("Starting dual-path rerouting study...");
 
   NodeContainer routers;
   routers.Create(5);
@@ -196,11 +196,6 @@ int main(int argc, char *argv[])
   // Restore AS1-AS4 at t = 9 seconds
   Simulator::Schedule(Seconds(9.0), &Restore, routers.Get(0), routers.Get(3));
 
-  // Optional: if you add ns-3's NetAnim module (AnimationInterface) here to
-  // visualize packet flow across the topology, screenshots of it can
-  // strengthen your report and are worth bringing to the viva -- see the
-  // note in the assignment write-up. It's not required.
-
   Simulator::Stop(Seconds(14.0));
   Simulator::Run();
 
@@ -217,7 +212,7 @@ int main(int argc, char *argv[])
   std::cout << "Packets delivered: " << recoveryRx << "\n";
   std::cout << "Packets lost: " << recoveryLost << "\n";
 
-  monitor->SerializeToXmlFile("interas-partE-results.xml", true, true);
+  monitor->SerializeToXmlFile("dual-path-rerouting-results.xml", true, true);
   
   FlowMonitor::FlowStats totalStats = GetServerFlowStats(monitor, classifier, i35.GetAddress(1), port);
   std::cout << "Total packets transmitted: " << totalStats.txPackets << "\n";

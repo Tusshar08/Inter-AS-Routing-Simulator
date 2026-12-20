@@ -92,7 +92,7 @@ int main(int argc, char *argv[])
   LogComponentEnable("UdpEchoClientApplication", LOG_LEVEL_INFO);
   LogComponentEnable("UdpEchoServerApplication", LOG_LEVEL_INFO);
 
-  NS_LOG_INFO("Starting PartD: Failure and recovery...");
+  NS_LOG_INFO("Starting failure-recovery study...");
 
   NodeContainer routers;
   routers.Create(4);
@@ -182,15 +182,10 @@ int main(int argc, char *argv[])
     snapshot13 = GetSnapshot(monitor, classifier); 
   });
 
-  // Optional: if you add ns-3's NetAnim module (AnimationInterface) here to
-  // visualize packet flow across the topology, screenshots of it can
-  // strengthen your report and are worth bringing to the viva -- see the
-  // note in the assignment write-up. It's not required.
-
   Simulator::Stop(Seconds(14.0));
   Simulator::Run();
 
-  monitor->SerializeToXmlFile("interas-partD-results.xml", true, true);
+  monitor->SerializeToXmlFile("failure-recovery-results.xml", true, true);
 
   uint32_t rxBefore = snapshot6.rxPackets;
   uint32_t lostBefore = snapshot6.lostPackets;
@@ -228,7 +223,7 @@ int main(int argc, char *argv[])
 
   //SAVE GRAPH DATA
 
-  std::ofstream csv ("partD-delay-plot.csv");
+  std::ofstream csv ("delay.csv");
 
   csv << "Interval,AverageDelayMs\n";
   csv << "Before," << delayBefore << "\n";
@@ -240,9 +235,9 @@ int main(int argc, char *argv[])
 
   // SAVE TEXT RESULTS
 
-  std::ofstream out ("partD-interval-stats.txt");
+  std::ofstream out ("interval-stats.txt");
 
-  out << "COL724 Part D - Failure and Recovery Study\n\n";
+  out << "Failure and Recovery Study\n\n";
 
   out << "BEFORE FAILURE (0-6 s)\n";
   out << "Packets delivered : " << rxBefore << "\n";

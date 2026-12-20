@@ -26,7 +26,7 @@ int main (int argc, char *argv[])
   LogComponentEnable ("UdpEchoClientApplication", LOG_LEVEL_INFO);
   LogComponentEnable ("UdpEchoServerApplication", LOG_LEVEL_INFO);
 
-  NS_LOG_INFO ("Starting PartC: Policy mode = " << mode);
+  NS_LOG_INFO ("Starting policy-routing study: mode = " << mode);
 
   NodeContainer routers;
   routers.Create (4);
@@ -122,19 +122,14 @@ int main (int argc, char *argv[])
   FlowMonitorHelper flowmon;
   Ptr<FlowMonitor> monitor = flowmon.InstallAll ();
 
-  // Optional: if you add ns-3's NetAnim module (AnimationInterface) here to
-  // visualize packet flow across the topology, screenshots of it can
-  // strengthen your report and are worth bringing to the viva -- see the
-  // note in the assignment write-up. It's not required.
-
   Simulator::Stop (Seconds (14.0));
   Simulator::Run ();
   std::string xml;
   if (mode == "static"){
-	  xml = "interas-partC-static-results.xml";
+	  xml = "static-results.xml";
   }
   else {
-	  xml = "interas-partC-metric-results.xml";
+	  xml = "metric-results.xml";
   }
 
   monitor->SerializeToXmlFile (xml, true, true);

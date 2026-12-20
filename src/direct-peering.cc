@@ -18,7 +18,7 @@ int main (int argc, char *argv[])
   LogComponentEnable ("UdpEchoClientApplication", LOG_LEVEL_INFO);
   LogComponentEnable ("UdpEchoServerApplication", LOG_LEVEL_INFO);
 
-  NS_LOG_INFO ("Starting PartB: Inter-AS routing simulation with direct AS1-AS4 peering...");
+  NS_LOG_INFO ("Starting Inter-AS routing simulation with direct AS1-AS4 peering...");
 
   NodeContainer routers;
   routers.Create (4);
@@ -83,15 +83,10 @@ int main (int argc, char *argv[])
   FlowMonitorHelper flowmon;
   Ptr<FlowMonitor> monitor = flowmon.InstallAll ();
 
-  // Optional: if you add ns-3's NetAnim module (AnimationInterface) here to
-  // visualize packet flow across the topology, screenshots of it can
-  // strengthen your report and are worth bringing to the viva -- see the
-  // note in the assignment write-up. It's not required.
-
   Simulator::Stop (Seconds (14.0));
   Simulator::Run ();
 
-  monitor->SerializeToXmlFile ("interas-partB-results.xml", true, true);
+  monitor->SerializeToXmlFile ("direct-peering-results.xml", true, true);
 
   Simulator::Destroy ();
   return 0;

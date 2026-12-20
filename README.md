@@ -2,8 +2,6 @@
 
 A set of [ns-3](https://www.nsnam.org/) simulations of routing between autonomous systems (ASes). Each experiment models a small multi-AS network and measures how topology, routing metrics, explicit policies and link failures change path selection, latency and packet delivery.
 
-> Assignment 1 for *Advanced Computer Networks* (COL724), IIT Delhi.
-
 ## Experiments
 
 | Experiment | Source | Topology | What it shows |
@@ -40,7 +38,7 @@ The full analysis is in [`reports/`](reports).
 │       ├── logs/               # Console output of the run
 │       └── results/            # FlowMonitor XML, CSV, plots
 ├── reports/                    # Per-experiment reports (PDF)
-├── research/                   # Background reading notes
+├── research/                   # Real-world BGP study: an AS's prefixes and upstreams via RIPEstat and Hurricane Electric
 └── README.md
 ```
 
